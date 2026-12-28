@@ -11,6 +11,7 @@ import MyAttendance from "./pages/MyAttendance";
 import Attendance from "./pages/Attendance";
 import Complaints from "./pages/Complaints";
 import ActivityLog from "./pages/ActivityLog";
+import DoseAlerts from "./components/DoseAlerts";
 import { getMe } from "./api";
 
 function ComingSoon() {
@@ -75,6 +76,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      {isNurse && <DoseAlerts />}
       <Routes>
         <Route element={<Layout user={user} onLogout={logout} />}>
           <Route path="/" element={toHome} />
@@ -82,16 +84,4 @@ export default function App() {
           <Route path="/nurses" element={isAdmin ? <Nurses /> : toHome} />
           <Route path="/residents" element={<Residents user={user} />} />
           <Route path="/doses" element={<Doses user={user} />} />
-          <Route path="/my-attendance" element={isNurse ? <MyAttendance /> : toHome} />
-          <Route path="/attendance" element={isAdmin ? <Attendance /> : toHome} />
-          <Route
-            path="/complaints"
-            element={isAdmin || isFamily ? <Complaints user={user} /> : toHome}
-          />
-          <Route path="/activity" element={isAdmin ? <ActivityLog /> : toHome} />
-          <Route path="*" element={<ComingSoon />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  );
-}
+          <Route path="/my-attendance" element={isNurse ?
