@@ -3,6 +3,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
+from ..activity import log_activity
 from ..database import get_db
 from ..deps import require_roles
 from ..security import hash_password
@@ -82,6 +83,8 @@ def create_resident(
     db.add(resident)
     db.commit()
     db.refresh(resident)
+    log_activity(db, nurse, "Added resident", f"Added resident {resident.resident_number}")
+    db.commit()
     return resident
 
 
