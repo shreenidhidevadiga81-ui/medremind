@@ -37,7 +37,7 @@ export default function DoseAlerts() {
       }
     }
     check();
-    const timer = setInterval(check, 30000);
+    const timer = setInterval(check, 5000);
     return () => clearInterval(timer);
   }, []);
 

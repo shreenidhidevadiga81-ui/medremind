@@ -27,7 +27,7 @@ def list_activity(
             "id": log.id,
             "action": log.action,
             "details": log.details,
-            "created_at": log.created_at.isoformat(),
+            "created_at": log.created_at.isoformat() + "Z",
             "user_name": name,
             "user_role": role,
         }

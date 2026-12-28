@@ -84,4 +84,16 @@ export default function App() {
           <Route path="/nurses" element={isAdmin ? <Nurses /> : toHome} />
           <Route path="/residents" element={<Residents user={user} />} />
           <Route path="/doses" element={<Doses user={user} />} />
-          <Route path="/my-attendance" element={isNurse ?
+          <Route path="/my-attendance" element={isNurse ? <MyAttendance /> : toHome} />
+          <Route path="/attendance" element={isAdmin ? <Attendance /> : toHome} />
+          <Route
+            path="/complaints"
+            element={isAdmin || isFamily ? <Complaints user={user} /> : toHome}
+          />
+          <Route path="/activity" element={isAdmin ? <ActivityLog /> : toHome} />
+          <Route path="*" element={<ComingSoon />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
+}
