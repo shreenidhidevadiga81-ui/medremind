@@ -49,3 +49,22 @@ def root():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+# --- Online hosting ---
+import os
+from pathlib import Path
+from fastapi.responses import FileResponse
+
+DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+
+@app.middleware("http")
+async def serve_website(request, call_next):
+    path = request.scope["path"]
+    if path.startswith("/api/"):
+        request.scope["path"] = path[4:]
+    elif os.getenv("RENDER") and request.method == "GET":
+        file = (DIST / path.lstrip("/")).resolve()
+        if file.is_file() and file.is_relative_to(DIST):
+            return FileResponse(file)
+        return FileResponse(DIST / "index.html")
+    return await call_next(request)

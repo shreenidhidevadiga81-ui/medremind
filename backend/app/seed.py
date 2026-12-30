@@ -1,4 +1,4 @@
-from sqlalchemy import select
+import os
 from sqlalchemy.orm import Session
 
 from . import models
@@ -14,7 +14,7 @@ def seed_admin(db: Session) -> None:
             full_name="Head Admin",
             username="admin",
             phone="9000000000",
-            password_hash=hash_password("Admin@12345"),
+                        password_hash=hash_password(os.getenv("ADMIN_PASSWORD", "Admin@12345")),
             role="admin",
             must_change_password=True,
         )
